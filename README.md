@@ -95,12 +95,12 @@ Desde el primer semestre de 2027 · Santiago, Chile
 
 ## `> tail -f contribuciones.log`
 
-<!-- La serpiente se genera con el workflow .github/workflows/snake.yml -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bortizp/bortizp/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bortizp/bortizp/output/github-snake.svg" />
-  <img alt="Serpiente comiéndose mis contribuciones" src="https://raw.githubusercontent.com/bortizp/bortizp/output/github-snake.svg" />
-</picture>
+<!-- Se genera con el workflow .github/workflows/profile-3d.yml
+     Otros temas disponibles: profile-green-animate.svg, profile-night-view.svg,
+     profile-night-rainbow.svg, profile-season-animate.svg (cambia el nombre del archivo) -->
+<p align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/bortizp/bortizp/main/profile-3d-contrib/profile-night-green.svg" alt="Mis contribuciones en 3D" />
+</p>
 
 <!-- PIE -->
 <p align="center">
