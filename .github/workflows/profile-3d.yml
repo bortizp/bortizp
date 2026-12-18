@@ -1,0 +1,34 @@
+# Va en: .github/workflows/profile-3d.yml (dentro del repo bortizp/bortizp)
+# Genera tu calendario de contribuciones en 3D y lo guarda en la carpeta profile-3d-contrib/
+
+name: Generar contribuciones 3D
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # se actualiza todos los días
+  workflow_dispatch: # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar las imágenes 3D
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Guardar las imágenes en el repo
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A .
+          if git commit -m "chore: actualizar contribuciones 3D"; then
+            git push
+          fi
