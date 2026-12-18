@@ -1,0 +1,36 @@
+# Va en: .github/workflows/snake.yml (dentro del repo bortizp/bortizp)
+# Genera la serpiente que se come tu gráfico de contribuciones.
+
+name: Generar serpiente de contribuciones
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # se actualiza todos los días
+  workflow_dispatch: # botón "Run workflow" para correrlo a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generar los SVG de la serpiente
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # Para cambiar el color de la serpiente, edita color_snake
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#00ff9c
+
+      - name: Publicar los SVG en la rama "output"
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
